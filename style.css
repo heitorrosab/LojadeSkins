@@ -1,0 +1,400 @@
+
+:root {
+    --bg: #080F1A;
+    --surface: #111827;
+    --surface2: #1B2638;
+    --border: #27364D;
+    --purple: #8B5CF6;
+    --purple-light: #A78BFA;
+    --purple-soft: #C4B5FD;
+    --green: #00E5A8;
+    --text: #F3F4F6;
+    --muted: #94A3B8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--purple-soft);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+a:hover {
+    color: var(--green);
+}
+
+a:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 4px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px 5%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+header strong {
+    color: var(--purple-light);
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    list-style: none;
+}
+
+nav a {
+    color: var(--text);
+    font-weight: bold;
+}
+
+header > p:last-child a,
+main section > p a,
+article > p a,
+.button {
+    display: inline-block;
+    background: var(--green);
+    color: var(--bg);
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+header > p:last-child a:hover,
+.button:hover,
+article > p a:hover {
+    background: var(--purple-light);
+    color: var(--bg);
+    transform: translateY(-2px);
+}
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+main > section:first-child {
+    padding: 80px 0;
+}
+
+main > section:first-child > p:first-child {
+    color: var(--green);
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+h1 {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.15;
+    margin: 15px 0;
+}
+
+h2 {
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    margin-bottom: 15px;
+}
+
+h3 {
+    font-size: 1.3rem;
+    margin: 15px 0 8px;
+}
+
+p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+figure {
+    margin: 25px 0;
+}
+
+figure img {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+}
+
+figcaption {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 8px;
+}
+
+#catalogo,
+#categorias,
+#seguranca,
+main > section:not(:first-child) {
+    padding: 55px 0;
+    border-top: 1px solid var(--border);
+}
+
+#catalogo > ul,
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+    list-style: none;
+}
+
+#catalogo li {
+    min-width: 0;
+}
+
+article {
+    height: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+article:hover {
+    transform: translateY(-5px);
+    border-color: var(--purple);
+}
+
+article figure {
+    margin: 0;
+    position: relative;
+}
+
+article figure img {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: none;
+    border-radius: 0;
+}
+
+article figure figcaption {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--purple);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin: 0;
+}
+
+article h3,
+article > p {
+    margin-left: 18px;
+    margin-right: 18px;
+}
+
+article h3 {
+    margin-top: 18px;
+}
+
+article > p:last-child {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+#categorias ul,
+#seguranca ul,
+.feature-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    list-style: none;
+    margin-top: 20px;
+}
+
+#categorias li,
+#seguranca li,
+.feature-list li {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 12px;
+}
+
+#seguranca strong {
+    color: var(--text);
+}
+
+footer {
+    background: #060B12;
+    border-top: 1px solid var(--border);
+    padding: 30px 5%;
+    margin-top: 40px;
+}
+
+footer nav {
+    margin: 15px 0;
+}
+
+footer small {
+    color: var(--muted);
+}
+
+.page-intro {
+    padding: 55px 0 25px;
+}
+
+.page-intro h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+}
+
+.eyebrow {
+    color: var(--green);
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.two-column {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 30px;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.price {
+    color: var(--green);
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.button.secondary {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.note {
+    background: var(--surface);
+    border-left: 4px solid var(--purple);
+    padding: 16px;
+    border-radius: 8px;
+}
+
+/* Tablets */
+@media (max-width: 850px) {
+    header {
+        justify-content: center;
+    }
+
+    header nav {
+        width: 100%;
+    }
+
+    header nav ul {
+        justify-content: center;
+    }
+
+    #catalogo > ul,
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    main {
+        width: 92%;
+    }
+
+    header {
+        padding: 18px 4%;
+        gap: 15px;
+    }
+
+    header nav ul {
+        gap: 12px;
+    }
+
+    header nav a {
+        font-size: 0.9rem;
+    }
+
+    main > section:first-child {
+        padding: 45px 0;
+    }
+
+    #catalogo,
+    #categorias,
+    #seguranca,
+    main > section:not(:first-child) {
+        padding: 35px 0;
+    }
+
+    #catalogo > ul,
+    .product-grid,
+    #categorias ul,
+    #seguranca ul,
+    .feature-list,
+    .two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .button-row {
+        flex-direction: column;
+    }
+
+    .button-row .button {
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}

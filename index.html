@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -10,9 +11,20 @@
 <body>
 
 <header>
-    <p><strong>LOJA DE SKINS</strong></p>
+    <p class="logo"><strong>LOJA DE SKINS</strong></p>
 
-    <nav aria-label="Navegação principal">
+    <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="menu-principal">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <nav id="menu-principal" aria-label="Navegação principal">
         <ul>
             <li><a href="index.html">Início</a></li>
             <li><a href="catalogo.html">Catálogo</a></li>
@@ -21,11 +33,13 @@
         </ul>
     </nav>
 
-    <p><a href="catalogo.html">Explorar skins</a></p>
+    <p class="header-action">
+        <a href="catalogo.html">Explorar skins</a>
+    </p>
 </header>
 
 <main>
-    <section id="inicio">
+    <section id="inicio" class="hero">
         <p class="eyebrow">SEU INVENTÁRIO, SEU ESTILO</p>
 
         <h1>Encontre a skin que combina com você.</h1>
@@ -37,12 +51,15 @@
 
         <div class="button-row">
             <a class="button" href="catalogo.html">Ver catálogo</a>
-            <a class="button secondary" href="seguranca.html">Como funciona</a>
+            <a class="button secondary" href="seguranca.html">
+                Como funciona
+            </a>
         </div>
 
-        <figure>
-            <img src="https://placehold.co/1200x520/111827/A78BFA?text=LOJA+DE+SKINS"
-                 alt="Prévia ilustrativa da Loja de Skins">
+        <figure class="hero-image">
+            <img
+                src="https://placehold.co/1200x520/111827/A78BFA?text=LOJA+DE+SKINS"
+                alt="Prévia ilustrativa da Loja de Skins">
             <figcaption>Conheça o universo Loja de Skins.</figcaption>
         </figure>
     </section>
@@ -51,46 +68,55 @@
         <h2>Skins em destaque</h2>
         <p>Confira alguns exemplos de itens do catálogo.</p>
 
-        <ul>
+        <ul class="product-grid">
             <li>
                 <article>
                     <figure>
-                        <img src="https://placehold.co/600x420/1F2937/C4B5FD?text=SKIN+VIOLETA"
-                             alt="Skin ilustrativa em tons violetas">
+                        <img
+                            src="https://placehold.co/600x420/1F2937/C4B5FD?text=SKIN+VIOLETA"
+                            alt="Skin ilustrativa em tons violetas">
                         <figcaption>Rara</figcaption>
                     </figure>
-                    <h3>Phantom Violeta</h3>
-                    <p>Categoria: Rifle</p>
-                    <p>Preço ilustrativo: R$ 49,90</p>
-                    <p><a href="produto.html">Ver item</a></p>
+                    <div class="card-content">
+                        <h3>Phantom Violeta</h3>
+                        <p>Categoria: Rifle</p>
+                        <p class="price">R$ 49,90</p>
+                        <a class="button" href="produto.html">Ver item</a>
+                    </div>
                 </article>
             </li>
 
             <li>
                 <article>
                     <figure>
-                        <img src="https://placehold.co/600x420/1F2937/00E5A8?text=SKIN+NEON"
-                             alt="Skin ilustrativa com detalhes verde neon">
+                        <img
+                            src="https://placehold.co/600x420/1F2937/00E5A8?text=SKIN+NEON"
+                            alt="Skin ilustrativa com detalhes verde neon">
                         <figcaption>Épica</figcaption>
                     </figure>
-                    <h3>Lâmina Neon</h3>
-                    <p>Categoria: Faca</p>
-                    <p>Preço ilustrativo: R$ 79,90</p>
-                    <p><a href="produto.html">Ver item</a></p>
+                    <div class="card-content">
+                        <h3>Lâmina Neon</h3>
+                        <p>Categoria: Faca</p>
+                        <p class="price">R$ 79,90</p>
+                        <a class="button" href="produto.html">Ver item</a>
+                    </div>
                 </article>
             </li>
 
             <li>
                 <article>
                     <figure>
-                        <img src="https://placehold.co/600x420/1F2937/F3F4F6?text=SKIN+FANTASMA"
-                             alt="Skin ilustrativa em tons brancos e cinzas">
+                        <img
+                            src="https://placehold.co/600x420/1F2937/F3F4F6?text=SKIN+FANTASMA"
+                            alt="Skin ilustrativa em tons brancos e cinzas">
                         <figcaption>Especial</figcaption>
                     </figure>
-                    <h3>Fantasma Ártico</h3>
-                    <p>Categoria: Equipamento</p>
-                    <p>Preço ilustrativo: R$ 34,90</p>
-                    <p><a href="produto.html">Ver item</a></p>
+                    <div class="card-content">
+                        <h3>Fantasma Ártico</h3>
+                        <p>Categoria: Equipamento</p>
+                        <p class="price">R$ 34,90</p>
+                        <a class="button" href="produto.html">Ver item</a>
+                    </div>
                 </article>
             </li>
         </ul>
@@ -141,6 +167,32 @@
 
     <p><small>&copy; 2026 Loja de Skins. Projeto acadêmico.</small></p>
 </footer>
+
+<script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("#menu-principal");
+
+    menuButton.addEventListener("click", () => {
+        const aberto =
+            menuButton.getAttribute("aria-expanded") === "true";
+
+        menuButton.setAttribute("aria-expanded", String(!aberto));
+        menuButton.setAttribute(
+            "aria-label",
+            aberto ? "Abrir menu" : "Fechar menu"
+        );
+
+        menu.classList.toggle("is-open", !aberto);
+    });
+
+    menu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+            menu.classList.remove("is-open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Abrir menu");
+        });
+    });
+</script>
 
 </body>
 </html>

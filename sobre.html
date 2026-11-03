@@ -7,17 +7,27 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-    <p><strong>LOJA DE SKINS</strong></p>
-    <nav aria-label="Navegação principal">
+<header class="site-header">
+    <a class="logo" href="index.html" aria-label="Loja de Skins - página inicial">
+        <strong>LOJA DE SKINS</strong>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Abrir menu"
+            aria-expanded="false" aria-controls="menu-principal">
+        <span></span><span></span><span></span>
+    </button>
+
+    <nav id="menu-principal" aria-label="Navegação principal">
         <ul>
             <li><a href="index.html">Início</a></li>
             <li><a href="catalogo.html">Catálogo</a></li>
             <li><a href="seguranca.html">Segurança</a></li>
-            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="sobre.html" aria-current="page">Sobre</a></li>
+            <li><a href="suporte.html">Suporte</a></li>
         </ul>
     </nav>
-    <p><a href="catalogo.html">Explorar skins</a></p>
+
+    <p class="header-action"><a class="button" href="catalogo.html">Explorar skins</a></p>
 </header>
 
 <main>
@@ -69,7 +79,36 @@
 
 <footer>
     <p><strong>Loja de Skins</strong> — seu estilo dentro do jogo.</p>
+    <nav aria-label="Links do rodapé">
+        <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="catalogo.html">Catálogo</a></li>
+            <li><a href="seguranca.html">Segurança</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="suporte.html">Suporte</a></li>
+        </ul>
+    </nav>
     <p><small>&copy; 2026 Loja de Skins. Projeto acadêmico.</small></p>
 </footer>
+<script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("#menu-principal");
+
+    menuButton.addEventListener("click", () => {
+        const aberto = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!aberto));
+        menuButton.setAttribute("aria-label", aberto ? "Abrir menu" : "Fechar menu");
+        menu.classList.toggle("is-open", !aberto);
+    });
+
+    menu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+            menu.classList.remove("is-open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Abrir menu");
+        });
+    });
+</script>
+
 </body>
 </html>

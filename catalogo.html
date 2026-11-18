@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pesquise, filtre e organize os itens demonstrativos da Loja de Skins.">
     <title>Catálogo | Loja de Skins</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <link rel="icon" type="image/png" href="/favicon.png?v=2">
 </head>
 <body>
 <header class="site-header">
@@ -37,8 +40,35 @@
         <p>Explore nossos exemplos de itens e encontre seu estilo.</p>
     </section>
 
-    <section class="product-grid">
-        <article>
+    <section class="catalog-tools" aria-label="Ferramentas do catálogo">
+        <div class="tool-field">
+            <label for="pesquisa">Pesquisar skin</label>
+            <input id="pesquisa" type="search" placeholder="Digite o nome da skin...">
+        </div>
+        <div class="tool-field">
+            <label for="filtroCategoria">Categoria</label>
+            <select id="filtroCategoria">
+                <option value="todas">Todas as categorias</option>
+                <option value="rifle">Rifle</option>
+                <option value="faca">Faca</option>
+                <option value="equipamento">Equipamento</option>
+            </select>
+        </div>
+        <div class="tool-field">
+            <label for="ordenacao">Ordenar por</label>
+            <select id="ordenacao">
+                <option value="padrao">Padrão</option>
+                <option value="menor">Menor preço</option>
+                <option value="maior">Maior preço</option>
+                <option value="nome">Nome (A–Z)</option>
+            </select>
+        </div>
+        <p id="contador" class="catalog-counter" aria-live="polite">3 skins encontradas</p>
+        <p id="contadorFavoritos" class="catalog-counter" aria-live="polite">0 favoritos</p>
+    </section>
+
+    <section class="product-grid" id="listaProdutos" aria-label="Lista de skins">
+        <article class="skin-card" data-categoria="rifle" data-preco="49.90">
             <figure>
                 <img src="https://placehold.co/600x420/1F2937/C4B5FD?text=PHANTOM"
                      alt="Skin Phantom Violeta">
@@ -47,10 +77,14 @@
             <h3>Phantom Violeta</h3>
             <p>Categoria: Rifle</p>
             <p class="price">R$ 49,90</p>
-            <p><a href="produto.html">Ver detalhes</a></p>
+            <div class="button-row">
+                <a class="button" href="produto.html?produto=phantom-violeta">Ver detalhes</a>
+                <button class="favorite-button" type="button" aria-pressed="false"
+                        aria-label="Adicionar Phantom Violeta aos favoritos">♡ Favoritar</button>
+            </div>
         </article>
 
-        <article>
+        <article class="skin-card" data-categoria="faca" data-preco="79.90">
             <figure>
                 <img src="https://placehold.co/600x420/1F2937/00E5A8?text=LAMINA+NEON"
                      alt="Skin Lâmina Neon">
@@ -59,10 +93,14 @@
             <h3>Lâmina Neon</h3>
             <p>Categoria: Faca</p>
             <p class="price">R$ 79,90</p>
-            <p><a href="produto.html">Ver detalhes</a></p>
+            <div class="button-row">
+                <a class="button" href="produto.html?produto=lamina-neon">Ver detalhes</a>
+                <button class="favorite-button" type="button" aria-pressed="false"
+                        aria-label="Adicionar Lâmina Neon aos favoritos">♡ Favoritar</button>
+            </div>
         </article>
 
-        <article>
+        <article class="skin-card" data-categoria="equipamento" data-preco="34.90">
             <figure>
                 <img src="https://placehold.co/600x420/1F2937/F3F4F6?text=FANTASMA"
                      alt="Skin Fantasma Ártico">
@@ -71,10 +109,15 @@
             <h3>Fantasma Ártico</h3>
             <p>Categoria: Equipamento</p>
             <p class="price">R$ 34,90</p>
-            <p><a href="produto.html">Ver detalhes</a></p>
+            <div class="button-row">
+                <a class="button" href="produto.html?produto=fantasma-artico">Ver detalhes</a>
+                <button class="favorite-button" type="button" aria-pressed="false"
+                        aria-label="Adicionar Fantasma Ártico aos favoritos">♡ Favoritar</button>
+            </div>
         </article>
     </section>
 
+    <p id="mensagemVazia" class="empty-message" hidden>Nenhuma skin encontrada. Tente mudar a pesquisa ou o filtro.</p>
     <p class="note">Todos os produtos e preços são ilustrativos.</p>
 </main>
 
@@ -91,25 +134,5 @@
     </nav>
     <p><small>&copy; 2026 Loja de Skins. Projeto acadêmico.</small></p>
 </footer>
-<script>
-    const menuButton = document.querySelector(".menu-toggle");
-    const menu = document.querySelector("#menu-principal");
-
-    menuButton.addEventListener("click", () => {
-        const aberto = menuButton.getAttribute("aria-expanded") === "true";
-        menuButton.setAttribute("aria-expanded", String(!aberto));
-        menuButton.setAttribute("aria-label", aberto ? "Abrir menu" : "Fechar menu");
-        menu.classList.toggle("is-open", !aberto);
-    });
-
-    menu.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-            menu.classList.remove("is-open");
-            menuButton.setAttribute("aria-expanded", "false");
-            menuButton.setAttribute("aria-label", "Abrir menu");
-        });
-    });
-</script>
-
 </body>
 </html>

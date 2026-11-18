@@ -1,11 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Detalhes dos itens demonstrativos da Loja de Skins.">
     <title>Detalhes do produto | Loja de Skins</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <link rel="icon" type="image/png" href="/favicon.png?v=2">
 </head>
 <body>
 <header class="site-header">
@@ -34,30 +36,30 @@
 <main>
     <section class="page-intro">
         <p class="eyebrow">DETALHES DO ITEM</p>
-        <h1>Phantom Violeta</h1>
+        <h1 id="produtoNome">Phantom Violeta</h1>
         <p>Confira as informações deste item demonstrativo.</p>
     </section>
 
     <section class="two-column">
         <figure>
-            <img src="https://placehold.co/900x700/1F2937/C4B5FD?text=PHANTOM+VIOLETA"
+            <img id="produtoImagem"
+                 src="https://placehold.co/900x700/1F2937/C4B5FD?text=PHANTOM+VIOLETA"
                  alt="Imagem ilustrativa da skin Phantom Violeta">
-            <figcaption>Imagem demonstrativa do produto.</figcaption>
+            <figcaption id="produtoLegenda">Imagem demonstrativa do produto.</figcaption>
         </figure>
 
         <div class="panel">
-            <p class="eyebrow">RARIDADE RARA</p>
-            <h2>Phantom Violeta</h2>
-            <p class="price">R$ 49,90</p>
+            <p class="eyebrow" id="produtoRaridade">RARIDADE RARA</p>
+            <h2 id="produtoNomePainel">Phantom Violeta</h2>
+            <p class="price" id="produtoPreco">R$ 49,90</p>
 
-            <p>
-                Uma skin fictícia com visual violeta,
-                criada para demonstrar a página de detalhes do produto.
+            <p id="produtoDescricao">
+                Uma skin fictícia com visual violeta, criada para demonstrar a página de detalhes do produto.
             </p>
 
             <ul class="feature-list">
-                <li><strong>Categoria:</strong> Rifle</li>
-                <li><strong>Estilo:</strong> Violeta</li>
+                <li><strong>Categoria:</strong> <span id="produtoCategoria">Rifle</span></li>
+                <li><strong>Estilo:</strong> <span id="produtoEstilo">Violeta</span></li>
                 <li><strong>Disponibilidade:</strong> Item demonstrativo</li>
             </ul>
 
@@ -84,25 +86,5 @@
     </nav>
     <p><small>&copy; 2026 Loja de Skins. Projeto acadêmico.</small></p>
 </footer>
-<script>
-    const menuButton = document.querySelector(".menu-toggle");
-    const menu = document.querySelector("#menu-principal");
-
-    menuButton.addEventListener("click", () => {
-        const aberto = menuButton.getAttribute("aria-expanded") === "true";
-        menuButton.setAttribute("aria-expanded", String(!aberto));
-        menuButton.setAttribute("aria-label", aberto ? "Abrir menu" : "Fechar menu");
-        menu.classList.toggle("is-open", !aberto);
-    });
-
-    menu.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-            menu.classList.remove("is-open");
-            menuButton.setAttribute("aria-expanded", "false");
-            menuButton.setAttribute("aria-label", "Abrir menu");
-        });
-    });
-</script>
-
 </body>
 </html>

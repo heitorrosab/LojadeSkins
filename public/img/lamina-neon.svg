@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-labelledby="title">
+  <title id="title">Lâmina Neon</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102522"/><stop offset="1" stop-color="#193b43"/></linearGradient>
+    <linearGradient id="blade" x2="1" y2="1"><stop stop-color="#eafff8"/><stop offset=".35" stop-color="#00e5a8"/><stop offset="1" stop-color="#276c79"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="600" height="420" fill="url(#bg)"/>
+  <circle cx="300" cy="205" r="150" fill="#00e5a8" opacity=".14" filter="url(#glow)"/>
+  <circle cx="300" cy="205" r="126" fill="none" stroke="#00e5a8" stroke-opacity=".26" stroke-width="2"/>
+  <path d="m150 294 207-193 91 5-161 209-82 40Z" fill="url(#blade)" stroke="#dcfff4" stroke-width="5"/>
+  <path d="m179 321 79 15-46 43-59-22Z" fill="#1c2633" stroke="#00e5a8" stroke-width="5"/>
+  <path d="m180 287 203-169M222 304l-29 55" stroke="#f4fffb" stroke-width="5" opacity=".75"/>
+  <text x="30" y="385" fill="#f3f4f6" font-family="Arial,sans-serif" font-size="24" font-weight="700">LÂMINA NEON</text>
+</svg>

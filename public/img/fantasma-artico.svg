@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-labelledby="title">
+  <title id="title">Fantasma Ártico</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#172638"/><stop offset="1" stop-color="#35526d"/></linearGradient>
+    <linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#c5e8ff"/><stop offset="1" stop-color="#7da8d0"/></linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#bg)"/>
+  <path d="m0 300 130-100 90 60 97-132 92 128 81-85 110 96v153H0Z" fill="#d9edff" opacity=".13"/>
+  <path d="m110 240 86-44 103-8 75 28 62-7 58 26-10 29-101 18-88 38-105-12-71-34Z" fill="url(#ice)" stroke="#f3f4f6" stroke-width="4"/>
+  <path d="m198 196 31-42 51 24 19 8-101 10Zm143 20 74-11 60 28-102 5Z" fill="#7497b8"/>
+  <path d="m139 235 116-28 84 17-92 27-95 3Z" fill="#8be7d0"/>
+  <path d="m208 286 50-4 29 62-48 20Z" fill="#27384a" stroke="#c5e8ff" stroke-width="4"/>
+  <text x="30" y="385" fill="#f3f4f6" font-family="Arial,sans-serif" font-size="24" font-weight="700">FANTASMA ÁRTICO</text>
+</svg>

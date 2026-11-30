@@ -31,12 +31,24 @@ function Header() {
 
 function Footer() {
   return (
-    <footer>
-      <p><strong>Loja de Skins</strong> — seu estilo dentro do jogo.</p>
-      <nav aria-label="Links do rodapé"><ul>
-        <li><Link to="/">Início</Link></li><li><Link to="/catalogo">Catálogo</Link></li><li><Link to="/seguranca">Segurança</Link></li><li><Link to="/sobre">Sobre</Link></li><li><Link to="/suporte">Suporte</Link></li>
-      </ul></nav>
-      <p><small>&copy; 2026 Loja de Skins. Projeto acadêmico.</small></p>
+    <footer className="site-footer">
+      <div className="footer-inner">
+        <div className="footer-main">
+          <div className="footer-brand">
+            <p><strong>Loja de Skins</strong></p>
+            <p>Seu estilo dentro do jogo.</p>
+          </div>
+          <nav className="footer-nav" aria-label="Links do rodapé">
+            <h2>Navegue</h2>
+            <ul>
+              <li><Link to="/">Início</Link></li><li><Link to="/catalogo">Catálogo</Link></li><li><Link to="/seguranca">Segurança</Link></li><li><Link to="/sobre">Sobre</Link></li><li><Link to="/suporte">Suporte</Link></li>
+            </ul>
+          </nav>
+        </div>
+        <div className="footer-bottom">
+          <p><small>&copy; 2026 Loja de Skins. Projeto acadêmico.</small></p>
+        </div>
+      </div>
     </footer>
   );
 }

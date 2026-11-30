@@ -339,17 +339,70 @@ article > p:last-child {
 
 footer {
     margin-top: 36px;
-    padding: 28px var(--page-gutter);
-    background: #060B12;
+    padding: 0 var(--page-gutter);
+    background: radial-gradient(ellipse at 12% 0, rgb(139 92 246 / 10%), transparent 42%), #060B12;
     border-top: 1px solid var(--border);
 }
 
-footer p {
-    margin-bottom: 10px;
+.footer-inner {
+    width: min(100%, var(--content-width));
+    margin-inline: auto;
 }
 
-footer nav {
-    margin: 14px 0;
+.footer-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 32px;
+    padding: 36px 0;
+}
+
+.footer-brand p,
+.footer-bottom p {
+    margin: 0;
+}
+
+.footer-brand strong {
+    color: var(--purple-light);
+    font-size: 1.15rem;
+}
+
+.footer-brand p + p {
+    margin-top: 4px;
+    color: var(--muted);
+}
+
+.footer-nav h2 {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: .78rem;
+    letter-spacing: .12em;
+    text-align: right;
+    text-transform: uppercase;
+}
+
+.footer-nav ul {
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.footer-nav a {
+    min-height: 40px;
+    padding: 8px 10px;
+    color: var(--muted);
+    font-size: .94rem;
+}
+
+.footer-nav a:hover {
+    color: var(--green);
+    background: var(--surface);
+}
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    min-height: 58px;
+    border-top: 1px solid var(--border);
 }
 
 footer small {
@@ -517,17 +570,30 @@ footer small {
 
     footer {
         margin-top: 24px;
-        padding-block: 24px;
     }
 
-    footer nav ul {
+    .footer-main {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 28px 0;
+    }
+
+    .footer-nav h2 {
+        text-align: left;
+    }
+
+    .footer-nav ul {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    footer nav a {
+    .footer-nav a {
         width: 100%;
         background: var(--surface);
+    }
+
+    .footer-bottom {
+        min-height: 52px;
     }
 }
 

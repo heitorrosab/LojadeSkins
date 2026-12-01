@@ -1268,3 +1268,78 @@ main > section.support-notice {
         height: 36px;
     }
 }
+/* Artes de cosméticos: prioriza o render completo e evita cortar o personagem. */
+.cosmetic-card-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 35%, rgb(139 92 246 / 22%), transparent 68%), var(--surface2);
+}
+
+.cosmetic-card-visual img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    padding: 12px;
+    object-fit: contain;
+    object-position: center bottom;
+    image-rendering: auto;
+    border: 0;
+    border-radius: 0;
+}
+
+.product-detail-layout {
+    align-items: stretch;
+}
+
+.product-detail-visual {
+    display: flex;
+    min-height: 650px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 18px;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 42%, rgb(139 92 246 / 25%), transparent 65%), var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.product-detail-visual img {
+    display: block;
+    width: 100%;
+    height: min(72vh, 760px);
+    min-height: 520px;
+    object-fit: contain;
+    object-position: center center;
+    image-rendering: auto;
+    border: 0;
+    border-radius: 0;
+}
+
+.product-detail-visual figcaption {
+    width: 100%;
+    padding-top: 10px;
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    .cosmetic-card-visual,
+    .cosmetic-card-visual img {
+        min-height: 260px;
+        height: 260px;
+    }
+
+    .product-detail-visual {
+        min-height: 440px;
+        padding: 10px;
+    }
+
+    .product-detail-visual img {
+        height: 440px;
+        min-height: 0;
+    }
+}

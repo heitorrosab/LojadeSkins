@@ -4,7 +4,9 @@ const CURRENT_CUSTOMER_KEY = "lojaSkinsClienteDemoAtual";
 function readCustomers() {
   try {
     const customers = JSON.parse(localStorage.getItem(CUSTOMERS_KEY) || "[]");
-    return Array.isArray(customers) ? customers : [];
+    return Array.isArray(customers)
+      ? customers.filter(customer => customer && typeof customer.name === "string" && typeof customer.email === "string")
+      : [];
   } catch {
     return [];
   }
@@ -21,25 +23,45 @@ export function getDemoCustomer() {
   }
 }
 
-export function enterDemoCustomer(name, email) {
-  const normalizedName = name.trim();
+function normalizeEmail(email) {
   const normalizedEmail = email.trim().toLocaleLowerCase("en-US");
-  if (!normalizedName || !normalizedEmail.includes("@")) {
+  if (!normalizedEmail.includes("@")) {
+    throw new Error("Informe um e-mail válido.");
+  }
+  return normalizedEmail;
+}
+
+export function enterDemoCustomer(email) {
+  const normalizedEmail = normalizeEmail(email);
+  const customer = readCustomers().find(item => item.email === normalizedEmail);
+  if (!customer) {
+    throw new Error("Não encontramos esse e-mail. Cadastre-se para continuar.");
+  }
+
+  localStorage.setItem(CURRENT_CUSTOMER_KEY, JSON.stringify(customer));
+  return customer;
+}
+
+export function registerDemoCustomer(name, email) {
+  const normalizedName = name.trim();
+  const normalizedEmail = normalizeEmail(email);
+  if (!normalizedName) {
     throw new Error("Informe um nome e um e-mail válido.");
   }
 
   const customers = readCustomers();
-  const existingCustomer = customers.find(customer => customer.email === normalizedEmail);
-  const customer = existingCustomer || {
+  if (customers.some(customer => customer.email === normalizedEmail)) {
+    throw new Error("Este e-mail já está cadastrado. Entre com ele ou use outro.");
+  }
+
+  const customer = {
     id: globalThis.crypto.randomUUID(),
     name: normalizedName,
     email: normalizedEmail,
     createdAt: new Date().toISOString()
   };
 
-  if (!existingCustomer) {
-    localStorage.setItem(CUSTOMERS_KEY, JSON.stringify([...customers, customer]));
-  }
+  localStorage.setItem(CUSTOMERS_KEY, JSON.stringify([...customers, customer]));
   localStorage.setItem(CURRENT_CUSTOMER_KEY, JSON.stringify(customer));
   return customer;
 }

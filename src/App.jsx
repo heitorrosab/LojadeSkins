@@ -1,56 +1,56 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, NavLink, Route, Routes, useParams } from "react-router-dom";
 import { getClientId, getLocalFavorites, loadCloudFavorites, saveCloudFavorites, saveLocalFavorites } from "./services/favoritesStorage.js";
-import { enterDemoCustomer, getDemoCustomer, leaveDemoCustomer } from "./services/demoCustomers.js";
+import { enterDemoCustomer, getDemoCustomer, leaveDemoCustomer, registerDemoCustomer } from "./services/demoCustomers.js";
 
 const products = [
   // Trajes oficiais de Fortnite. As imagens são servidas pelo CDN de cosméticos FNLB.
   {
-    id: "aura", apiId: "CID_397_Athena_Commando_F_TreasureHunterFashion", name: "Aura", game: "Fortnite", price: "800 V-Bucks (preço de referência)", priceValue: 800,
+    id: "aura", apiId: "CID_397_Athena_Commando_F_TreasureHunterFashion", name: "Aura", game: "Fortnite", price: "R$ 29,90", priceValue: 29.9,
     rarity: "RARIDADE INCOMUM", badge: "Incomum", category: "Traje", categoryKey: "traje", style: "Aventureira", availability: "Consulte a loja do jogo; o catálogo não confirma disponibilidade atual.",
-    description: "Traje Aura, cosmético oficial de Fortnite. O valor indicado é o preço de referência informado para a loja do jogo; disponibilidade e preço podem mudar.",
+    description: "Traje Aura, cosmético oficial de Fortnite. O valor exibido é fictício e serve somente para demonstrar a loja.",
     image: "https://cdn.fnlb.net/cosmetics/media/icons/outfits/cid_397_athena_commando_f_treasurehunterfashion.webp",
     detailImage: "https://cdn.fnlb.net/cosmetics/media/icons/outfits/cid_397_athena_commando_f_treasurehunterfashion.webp"
   },
   {
-    id: "brite-bomber", apiId: "CID_044_Athena_Commando_F_SciPop", name: "Brite Bomber", game: "Fortnite", price: "1.200 V-Bucks (preço de referência)", priceValue: 1200,
+    id: "brite-bomber", apiId: "CID_044_Athena_Commando_F_SciPop", name: "Brite Bomber", game: "Fortnite", price: "R$ 39,90", priceValue: 39.9,
     rarity: "RARIDADE RARA", badge: "Rara", category: "Traje", categoryKey: "traje", style: "Colorido", availability: "Consulte a loja do jogo; o catálogo não confirma disponibilidade atual.",
-    description: "Traje Brite Bomber, cosmético oficial de Fortnite. O valor indicado é o preço de referência informado para a loja do jogo; disponibilidade e preço podem mudar.",
+    description: "Traje Brite Bomber, cosmético oficial de Fortnite. O valor exibido é fictício e serve somente para demonstrar a loja.",
     image: "https://cdn.fnlb.net/cosmetics/media/icons/outfits/cid_044_athena_commando_f_scipop.webp",
     detailImage: "https://cdn.fnlb.net/cosmetics/media/icons/outfits/cid_044_athena_commando_f_scipop.webp"
   },
   {
-    id: "fishstick", apiId: "CID_315_Athena_Commando_M_TeriyakiFish", name: "Fishstick", game: "Fortnite", price: "1.200 V-Bucks (preço de referência)", priceValue: 1200,
+    id: "fishstick", apiId: "CID_315_Athena_Commando_M_TeriyakiFish", name: "Fishstick", game: "Fortnite", price: "R$ 39,90", priceValue: 39.9,
     rarity: "RARIDADE RARA", badge: "Rara", category: "Traje", categoryKey: "traje", style: "Peixe", availability: "Consulte a loja do jogo; o catálogo não confirma disponibilidade atual.",
-    description: "Traje Fishstick, cosmético oficial de Fortnite, integrante do conjunto Fish Food. O valor é uma referência histórica da loja e pode mudar.",
+    description: "Traje Fishstick, cosmético oficial de Fortnite, integrante do conjunto Fish Food. O valor exibido é fictício e serve somente para demonstrar a loja.",
     image: "https://cdn.fnlb.net/cosmetics/media/icons/outfits/cid_315_athena_commando_m_teriyakifish.webp",
     detailImage: "https://cdn.fnlb.net/cosmetics/media/icons/outfits/cid_315_athena_commando_m_teriyakifish.webp"
   },
   {
-    id: "drift", apiId: "CID_161_Athena_Commando_M_Drift", name: "Drift", game: "Fortnite", price: "Passe de Batalha — 950 V-Bucks na época", priceValue: 950,
+    id: "drift", apiId: "CID_161_Athena_Commando_M_Drift", name: "Drift", game: "Fortnite", price: "R$ 49,90", priceValue: 49.9,
     rarity: "RARIDADE LENDÁRIA", badge: "Lendária", category: "Traje", categoryKey: "traje", style: "Estágios evolutivos", availability: "Traje de Passe de Batalha de temporada passada; não é uma oferta atual confirmada.",
-    description: "Traje Drift, cosmético oficial que fez parte do Passe de Batalha do Capítulo 1: Temporada 5. Não é apresentado como uma oferta atual da loja.",
+    description: "Traje Drift, cosmético oficial que fez parte do Passe de Batalha do Capítulo 1: Temporada 5. O valor exibido é fictício e não representa uma oferta atual.",
     image: "https://cdn.fnlb.net/cosmetics/media/icons/outfits/cid_161_athena_commando_m_drift.webp",
     detailImage: "https://cdn.fnlb.net/cosmetics/media/icons/outfits/cid_161_athena_commando_m_drift.webp"
   },
   {
-    id: "peely", apiId: "CID_349_Athena_Commando_M_Banana", name: "Peely", game: "Fortnite", price: "Passe de Batalha — 950 V-Bucks na época", priceValue: 950,
+    id: "peely", apiId: "CID_349_Athena_Commando_M_Banana", name: "Peely", game: "Fortnite", price: "R$ 49,90", priceValue: 49.9,
     rarity: "RARIDADE ÉPICA", badge: "Épica", category: "Traje", categoryKey: "traje", style: "Banana", availability: "Traje de Passe de Batalha de temporada passada; não é uma oferta atual confirmada.",
-    description: "Traje Peely, cosmético oficial que fez parte do Passe de Batalha do Capítulo 1: Temporada 8. Não é apresentado como uma oferta atual da loja.",
+    description: "Traje Peely, cosmético oficial que fez parte do Passe de Batalha do Capítulo 1: Temporada 8. O valor exibido é fictício e não representa uma oferta atual.",
     image: "https://cdn.fnlb.net/cosmetics/media/icons/outfits/cid_349_athena_commando_m_banana.webp",
     detailImage: "https://cdn.fnlb.net/cosmetics/media/icons/outfits/cid_349_athena_commando_m_banana.webp"
   },
   {
-    id: "midas", apiId: "CID_694_Athena_Commando_M_CatBurglar", name: "Midas", game: "Fortnite", price: "Passe de Batalha — 950 V-Bucks na época", priceValue: 950,
+    id: "midas", apiId: "CID_694_Athena_Commando_M_CatBurglar", name: "Midas", game: "Fortnite", price: "R$ 59,90", priceValue: 59.9,
     rarity: "RARIDADE LENDÁRIA", badge: "Lendária", category: "Traje", categoryKey: "traje", style: "Dourado", availability: "Traje de Passe de Batalha de temporada passada; não é uma oferta atual confirmada.",
-    description: "Traje Midas, cosmético oficial que fez parte do Passe de Batalha do Capítulo 2: Temporada 2. Não é apresentado como uma oferta atual da loja.",
+    description: "Traje Midas, cosmético oficial que fez parte do Passe de Batalha do Capítulo 2: Temporada 2. O valor exibido é fictício e não representa uma oferta atual.",
     image: "https://cdn.fnlb.net/cosmetics/media/icons/outfits/cid_694_athena_commando_m_catburglar.webp",
     detailImage: "https://cdn.fnlb.net/cosmetics/media/icons/outfits/cid_694_athena_commando_m_catburglar.webp"
   },
   {
-    id: "agent-peely", apiId: "CID_701_Athena_Commando_M_BananaAgent", name: "Agent Peely", game: "Fortnite", price: "Passe de Batalha — 950 V-Bucks na época", priceValue: 950,
+    id: "agent-peely", apiId: "CID_701_Athena_Commando_M_BananaAgent", name: "Agent Peely", game: "Fortnite", price: "R$ 59,90", priceValue: 59.9,
     rarity: "RARIDADE ÉPICA", badge: "Épica", category: "Traje", categoryKey: "traje", style: "Agente", availability: "Traje de Passe de Batalha de temporada passada; não é uma oferta atual confirmada.",
-    description: "Traje Agent Peely, cosmético oficial que fez parte do Passe de Batalha do Capítulo 2: Temporada 2. Não é apresentado como uma oferta atual da loja.",
+    description: "Traje Agent Peely, cosmético oficial que fez parte do Passe de Batalha do Capítulo 2: Temporada 2. O valor exibido é fictício e não representa uma oferta atual.",
     image: "https://cdn.fnlb.net/cosmetics/media/icons/outfits/cid_701_athena_commando_m_bananaagent.webp",
     detailImage: "https://cdn.fnlb.net/cosmetics/media/icons/outfits/cid_701_athena_commando_m_bananaagent.webp"
   }
@@ -121,7 +121,7 @@ function PageTitle({ title }) {
 
 function Header({ customer }) {
   const [open, setOpen] = useState(false);
-  const links = [["/","Início"],["/catalogo","Catálogo"],["/seguranca","Segurança"],["/sobre","Sobre"],["/suporte","Suporte"],["/entrar",customer ? "Minha conta" : "Entrar"]];
+  const links = [["/","Início"],["/catalogo","Catálogo"],["/seguranca","Segurança"],["/sobre","Sobre"],["/suporte","Suporte"],["/entrar",customer ? "Minha conta" : "Entrar"],["/cadastrar","Cadastrar"]];
   return (
     <header className="site-header">
       <Link className="logo" to="/" aria-label="Loja de Skins - página inicial" onClick={() => setOpen(false)}><strong>LOJA DE SKINS</strong></Link>
@@ -241,7 +241,7 @@ function Catalog({ artwork }) {
       return <article className="skin-card" key={product.id}><figure className="cosmetic-card-visual"><ProductArtwork product={product} artwork={artwork[product.id]} /><figcaption>{product.badge}</figcaption></figure><h3>{product.name}</h3><p>Jogo: {product.game}</p><p>Categoria: {product.category}</p><p className="price">{product.price}</p><div className="button-row"><Link className="button" to={`/produto/${product.id}`}>Ver detalhes</Link><button className="favorite-button" type="button" aria-pressed={favorite} aria-label={`${favorite ? "Remover" : "Adicionar"} ${product.name} ${favorite ? "dos" : "dos"} favoritos`} onClick={() => toggleFavorite(product.name)}>{favorite ? "♥ Favoritado" : "♡ Favoritar"}</button></div></article>;
     })}</section>
     {filtered.length === 0 && <p className="empty-message">Nenhuma skin encontrada. Tente mudar a pesquisa ou o filtro.</p>}
-    <p className="note">Os nomes e imagens representam trajes oficiais de Fortnite. Os preços são referências em V-Bucks, não valores de venda em reais; itens de Passe de Batalha são históricos e não estão sendo anunciados como disponíveis.</p>
+    <p className="note">Os preços em reais são fictícios e servem apenas para demonstração. O catálogo não oferece nem vende itens oficiais de Fortnite.</p>
   </main></>;
 }
 
@@ -259,7 +259,7 @@ function About() {
 }
 
 function Security() {
-  return <><PageTitle title="Segurança | Loja de Skins" /><main><section className="page-intro"><p className="eyebrow">TRANSPARÊNCIA E CONFIANÇA</p><h1>Mais clareza em cada escolha.</h1><p>Conheça as propostas de segurança e acessibilidade do projeto.</p></section><section className="product-grid"><article className="panel"><h2>Informações claras</h2><p>Os detalhes dos cosméticos e os preços de referência em V-Bucks ficam visíveis para facilitar a consulta.</p></article><article className="panel"><h2>Prévia dos itens</h2><p>As imagens dos trajes são carregadas de um CDN de cosméticos de Fortnite.</p></article><article className="panel"><h2>Acessibilidade</h2><p>O site utiliza títulos organizados, textos alternativos e foco visível no teclado.</p></article></section><section><h2>Boas práticas do protótipo</h2><ul className="feature-list"><li>Layout adaptável a diferentes telas.</li><li>Contraste entre texto e fundo.</li><li>Imagens com descrições alternativas.</li><li>Links com foco visível pelo teclado.</li><li>Informações claras sobre o projeto.</li></ul><p className="note">Esta página apresenta as propostas do projeto acadêmico. Não representa uma garantia de segurança de uma loja real.</p></section></main></>;
+  return <><PageTitle title="Segurança | Loja de Skins" /><main><section className="page-intro"><p className="eyebrow">TRANSPARÊNCIA E CONFIANÇA</p><h1>Mais clareza em cada escolha.</h1><p>Conheça as propostas de segurança e acessibilidade do projeto.</p></section><section className="product-grid"><article className="panel"><h2>Informações claras</h2><p>Os preços em reais são fictícios e estão identificados como demonstrativos; não há venda de itens oficiais.</p></article><article className="panel"><h2>Prévia dos itens</h2><p>As imagens dos trajes são carregadas de um CDN de cosméticos de Fortnite.</p></article><article className="panel"><h2>Acessibilidade</h2><p>O site utiliza títulos organizados, textos alternativos e foco visível no teclado.</p></article></section><section><h2>Boas práticas do protótipo</h2><ul className="feature-list"><li>Layout adaptável a diferentes telas.</li><li>Contraste entre texto e fundo.</li><li>Imagens com descrições alternativas.</li><li>Links com foco visível pelo teclado.</li><li>Informações claras sobre o projeto.</li></ul><p className="note">Esta página apresenta as propostas do projeto acadêmico. Não representa uma garantia de segurança de uma loja real.</p></section></main></>;
 }
 
 function Support() {
@@ -267,6 +267,7 @@ function Support() {
     ["Como acessar o catálogo de skins?", ["Abra a página Início.","Clique em Ver catálogo ou em Explorar skins.","Confira os trajes de Fortnite disponíveis no catálogo."]],
     ["Como visualizar os detalhes de uma skin?", ["Abra a página Catálogo.","Escolha um dos produtos apresentados.","Clique em Ver detalhes.","Confira as informações disponíveis sobre o cosmético."]],
     ["Como voltar do produto para o catálogo?", ["Na página do produto, localize os botões abaixo das informações.","Clique em Voltar ao catálogo.","Você retornará à lista de skins."]],
+    ["Como cadastrar uma conta demonstrativa?", ["Clique em Cadastrar no menu.","Informe seu nome e e-mail.","O perfil ficará salvo somente neste navegador."]],
     ["Onde encontro as informações de segurança?", ["Abra o menu de navegação.","Clique em Segurança ou, na página inicial, em Como funciona.","Leia as informações sobre transparência, acessibilidade e funcionamento do protótipo."]],
     ["Como conhecer o objetivo do projeto?", ["Abra o menu de navegação.","Clique em Sobre.","Consulte o objetivo, o público-alvo e a identidade visual da Loja de Skins."]],
     ["Como acessar esta página de suporte?", ["Localize o menu de navegação no topo de qualquer página.","Clique em Suporte.","Escolha uma das perguntas para abrir sua orientação."]]
@@ -283,7 +284,7 @@ function Support() {
       <section className="support-section" aria-labelledby="support-title">
         <div className="support-heading">
           <div><p className="eyebrow">PASSO A PASSO</p><h2 id="support-title">Dúvidas frequentes</h2></div>
-          <span className="support-count">6 orientações</span>
+          <span className="support-count">7 orientações</span>
         </div>
         <div className="support-list">
           {faqs.map(([question, steps], index) => (
@@ -298,7 +299,7 @@ function Support() {
         <div className="support-notice-icon" aria-hidden="true">i</div>
         <div>
           <h2>Sobre este protótipo</h2>
-          <p>A Loja de Skins é um projeto acadêmico demonstrativo. O catálogo apresenta trajes de Fortnite; os preços são referências em V-Bucks e o site não realiza compras nem pagamentos reais. A área do cliente é demonstrativa e não oferece contas autenticadas.</p>
+          <p>A Loja de Skins é um projeto acadêmico demonstrativo. Os preços em reais são fictícios; não há compras nem pagamentos reais. As contas de demonstração não autenticam clientes.</p>
         </div>
       </section>
     </main>
@@ -306,14 +307,13 @@ function Support() {
 }
 
 function CustomerAccount({ customer, onEnter, onLeave }) {
-  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
 
   function handleSubmit(event) {
     event.preventDefault();
     try {
-      onEnter(name, email);
+      onEnter(email);
       setError("");
     } catch (submitError) {
       setError(submitError.message);
@@ -323,24 +323,63 @@ function CustomerAccount({ customer, onEnter, onLeave }) {
   return <><PageTitle title="Conta demonstrativa | Loja de Skins" /><main>
     <section className="page-intro"><p className="eyebrow">ÁREA DO CLIENTE</p><h1>{customer ? "Minha conta" : "Entrar"}</h1><p>Acesso demonstrativo para navegar como cliente da loja.</p></section>
     {customer
-      ? <section className="panel demo-account-panel"><h2>Olá, {customer.name}!</h2><p><strong>E-mail:</strong> {customer.email}</p><p className="note">Esta conta é apenas demonstrativa. O perfil fica salvo neste navegador e não é uma conta autenticada.</p><button className="button secondary" type="button" onClick={onLeave}>Sair</button></section>
+      ? <section className="panel demo-account-panel"><h2>Olá, {customer.name}!</h2><p><strong>E-mail:</strong> {customer.email}</p><p className="note">Esta conta é apenas demonstrativa. O perfil fica salvo neste navegador e não é uma conta autenticada.</p><div className="demo-account-actions"><button className="button secondary" type="button" onClick={onLeave}>Sair</button><Link className="button" to="/cadastrar">Cadastrar outra conta</Link></div></section>
       : <form className="panel demo-account-form" onSubmit={handleSubmit}>
-          <div className="tool-field"><label htmlFor="customer-name">Nome</label><input id="customer-name" name="name" autoComplete="name" required value={name} onChange={event => setName(event.target.value)} /></div>
-          <div className="tool-field"><label htmlFor="customer-email">E-mail</label><input id="customer-email" name="email" type="email" autoComplete="email" required value={email} onChange={event => setEmail(event.target.value)} /></div>
+          <div className="tool-field"><label htmlFor="customer-email">E-mail cadastrado</label><input id="customer-email" name="email" type="email" autoComplete="email" required value={email} onChange={event => setEmail(event.target.value)} /></div>
           {error && <p className="demo-account-error" role="alert">{error}</p>}
-          <button className="button" type="submit">Entrar como cliente</button>
-          <p className="note">Modo demonstrativo: não há senha nem verificação do e-mail. Os dados ficam somente neste navegador e não servem para compras reais.</p>
+          <button className="button" type="submit">Entrar</button>
+          <p className="demo-account-switch">Não tem cadastro? <Link to="/cadastrar">Cadastrar</Link></p>
+          <p className="note">Acesso demonstrativo sem senha ou verificação de e-mail. Não use para compras reais.</p>
         </form>}
+  </main></>;
+}
+
+function CustomerRegistration({ onRegister }) {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    try {
+      const customer = onRegister(name, email);
+      setSuccess(`Cadastro demonstrativo criado para ${customer.name}.`);
+      setError("");
+      setName("");
+      setEmail("");
+    } catch (submitError) {
+      setError(submitError.message);
+      setSuccess("");
+    }
+  }
+
+  return <><PageTitle title="Cadastrar | Loja de Skins" /><main>
+    <section className="page-intro"><p className="eyebrow">NOVO CLIENTE</p><h1>Cadastrar</h1><p>Crie um perfil demonstrativo para navegar pela loja.</p></section>
+    <form className="panel demo-account-form" onSubmit={handleSubmit}>
+      <div className="tool-field"><label htmlFor="customer-name">Nome</label><input id="customer-name" name="name" autoComplete="name" required value={name} onChange={event => setName(event.target.value)} /></div>
+      <div className="tool-field"><label htmlFor="customer-email">E-mail</label><input id="customer-email" name="email" type="email" autoComplete="email" required value={email} onChange={event => setEmail(event.target.value)} /></div>
+      {error && <p className="demo-account-error" role="alert">{error}</p>}
+      {success && <p className="demo-account-success" role="status">{success}</p>}
+      <button className="button" type="submit">Cadastrar</button>
+      <p className="demo-account-switch">Já tem cadastro? <Link to="/entrar">Entrar</Link></p>
+      <p className="note">Este cadastro não é autenticado. Nome e e-mail ficam apenas neste navegador; não há senha nem compras reais.</p>
+    </form>
   </main></>;
 }
 
 export default function App() {
   const artwork = useCosmeticArtwork();
   const [customer, setCustomer] = useState(() => getDemoCustomer());
-  const handleEnter = (name, email) => setCustomer(enterDemoCustomer(name, email));
+  const handleEnter = email => setCustomer(enterDemoCustomer(email));
+  const handleRegister = (name, email) => {
+    const newCustomer = registerDemoCustomer(name, email);
+    setCustomer(newCustomer);
+    return newCustomer;
+  };
   const handleLeave = () => {
     leaveDemoCustomer();
     setCustomer(null);
   };
-  return <><Header customer={customer} /><Routes><Route path="/" element={<Home artwork={artwork} />} /><Route path="/catalogo" element={<Catalog artwork={artwork} />} /><Route path="/produto/:id" element={<Product artwork={artwork} />} /><Route path="/entrar" element={<CustomerAccount customer={customer} onEnter={handleEnter} onLeave={handleLeave} />} /><Route path="/sobre" element={<About />} /><Route path="/seguranca" element={<Security />} /><Route path="/suporte" element={<Support />} /><Route path="*" element={<Home artwork={artwork} />} /></Routes><Footer /></>;
+  return <><Header customer={customer} /><Routes><Route path="/" element={<Home artwork={artwork} />} /><Route path="/catalogo" element={<Catalog artwork={artwork} />} /><Route path="/produto/:id" element={<Product artwork={artwork} />} /><Route path="/entrar" element={<CustomerAccount customer={customer} onEnter={handleEnter} onLeave={handleLeave} />} /><Route path="/cadastrar" element={<CustomerRegistration onRegister={handleRegister} />} /><Route path="/sobre" element={<About />} /><Route path="/seguranca" element={<Security />} /><Route path="/suporte" element={<Support />} /><Route path="*" element={<Home artwork={artwork} />} /></Routes><Footer /></>;
 }

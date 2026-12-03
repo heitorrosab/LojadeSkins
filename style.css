@@ -30,19 +30,24 @@ body {
     min-width: 320px;
     background: var(--bg);
     color: var(--text);
-    font-family: "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
-    font-size: 16px;
-    line-height: 1.65;
+    font-family: "Rajdhani", "Segoe UI", sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
     overflow-wrap: break-word;
 }
 
 h1,
 h2,
 h3 {
-    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-    font-weight: 750;
-    letter-spacing: -0.035em;
-    line-height: 1.2;
+    font-family: "Orbitron", "Segoe UI", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+}
+
+.logo strong,
+.price {
+    font-family: "Orbitron", "Segoe UI", sans-serif;
 }
 
 img, picture, video, canvas, svg {
@@ -462,9 +467,31 @@ footer small {
     justify-self: start;
 }
 
+.demo-account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.demo-account-switch {
+    margin: 0;
+    color: var(--muted);
+}
+
+.demo-account-switch a {
+    color: var(--green);
+    font-weight: 700;
+}
+
 .demo-account-error {
     margin: 0;
     color: #ff7777;
+}
+
+.demo-account-success {
+    margin: 0;
+    color: var(--green);
+    font-weight: 700;
 }
 
 .price {

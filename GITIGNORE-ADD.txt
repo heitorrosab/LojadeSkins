@@ -1,0 +1,5 @@
+Adicione estas linhas ao .gitignore existente para não enviar segredos ao GitHub:
+
+.env
+.env.*
+!.env.example

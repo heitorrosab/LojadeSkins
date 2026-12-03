@@ -8,6 +8,7 @@ Protótipo acadêmico de um catálogo gamer com skins demonstrativas, favoritos 
 - Imagens de cosméticos carregadas pela API pública FN API, com alternativas caso o serviço esteja indisponível.
 - Favoritos salvos no navegador e sincronizados com Supabase pela rota serverless `/api/state`.
 - Áreas **Entrar** e **Cadastrar** demonstrativas, sem senha ou autenticação real; os perfis ficam somente neste navegador.
+- Carrinho demonstrativo salvo neste navegador, com ajuste de quantidades e total em reais fictícios; finalizar apenas exibe uma confirmação, sem cobrar.
 - Aplicativo PWA instalável, com interface básica disponível offline depois da primeira visita.
 - Layout responsivo e páginas de detalhes, segurança, sobre e suporte.
 
@@ -68,5 +69,5 @@ As imagens em maior resolução vêm da API pública FN API e precisam de conex�
 ## Limitações
 
 - Os preços exibidos em reais são valores fictícios de demonstração. A área de cliente é apenas demonstrativa: não verifica identidade, não usa senha e mantém os perfis no armazenamento local do navegador. Não use esses perfis para compras.
-- O protótipo não realiza compras nem pagamentos reais e não possui uma tabela de clientes autenticados.
+- O carrinho não cria pedidos nem realiza pagamentos ou entregas reais; o projeto também não possui autenticação de clientes.
 - Uma loja real precisa de autenticação (por exemplo, Supabase Auth), perfis vinculados a usuários autenticados e integração com um provedor de pagamentos. Não armazene dados de cartão no projeto.

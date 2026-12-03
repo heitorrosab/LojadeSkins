@@ -56,6 +56,46 @@ const products = [
   }
 ];
 
+const CART_STORAGE_KEY = "lojaSkinsCarrinhoDemo";
+const currencyFormatter = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+
+function readDemoCart() {
+  let serialized;
+  try {
+    serialized = localStorage.getItem(CART_STORAGE_KEY);
+  } catch (error) {
+    console.error("Não foi possível ler o carrinho salvo neste navegador.", error);
+    return [];
+  }
+  if (!serialized) return [];
+
+  let storedItems;
+  try {
+    storedItems = JSON.parse(serialized);
+  } catch (error) {
+    console.error("Os dados salvos do carrinho são inválidos.", error);
+    return [];
+  }
+  if (!Array.isArray(storedItems)) return [];
+
+  const items = new Map();
+  for (const item of storedItems) {
+    if (
+      item &&
+      products.some(product => product.id === item.productId) &&
+      Number.isInteger(item.quantity) &&
+      item.quantity > 0
+    ) {
+      items.set(item.productId, Math.min(99, (items.get(item.productId) || 0) + item.quantity));
+    }
+  }
+  return [...items].map(([productId, quantity]) => ({ productId, quantity }));
+}
+
+function formatCurrency(cents) {
+  return currencyFormatter.format(cents / 100);
+}
+
 // Carrega as artes em alta resolução publicadas para os cosméticos.
 // A imagem original do catálogo continua como alternativa caso a API esteja indisponível.
 function useCosmeticArtwork() {
@@ -119,9 +159,9 @@ function PageTitle({ title }) {
   return null;
 }
 
-function Header({ customer }) {
+function Header({ customer, cartCount }) {
   const [open, setOpen] = useState(false);
-  const links = [["/","Início"],["/catalogo","Catálogo"],["/seguranca","Segurança"],["/sobre","Sobre"],["/suporte","Suporte"],["/entrar",customer ? "Minha conta" : "Entrar"],["/cadastrar","Cadastrar"]];
+  const links = [["/","Início"],["/catalogo","Catálogo"],["/carrinho","Carrinho"],["/seguranca","Segurança"],["/sobre","Sobre"],["/suporte","Suporte"],["/entrar",customer ? "Minha conta" : "Entrar"],["/cadastrar","Cadastrar"]];
   return (
     <header className="site-header">
       <Link className="logo" to="/" aria-label="Loja de Skins - página inicial" onClick={() => setOpen(false)}><strong>LOJA DE SKINS</strong></Link>
@@ -129,7 +169,7 @@ function Header({ customer }) {
         <span></span><span></span><span></span>
       </button>
       <nav id="menu-principal" className={open ? "is-open" : ""} aria-label="Navegação principal">
-        <ul>{links.map(([to,label]) => <li key={to}><NavLink to={to} end={to === "/"} onClick={() => setOpen(false)}>{label}</NavLink></li>)}</ul>
+        <ul>{links.map(([to,label]) => <li key={to}><NavLink to={to} end={to === "/"} onClick={() => setOpen(false)}>{label}{to === "/carrinho" && cartCount > 0 && <span className="cart-count" aria-label={`${cartCount} ${cartCount === 1 ? "item" : "itens"} no carrinho`}>{cartCount}</span>}</NavLink></li>)}</ul>
       </nav>
       <p className="header-action"><Link className="button" to="/catalogo">Explorar skins</Link></p>
     </header>
@@ -148,7 +188,7 @@ function Footer() {
           <nav className="footer-nav" aria-label="Links do rodapé">
             <h2>Navegue</h2>
             <ul>
-              <li><Link to="/">Início</Link></li><li><Link to="/catalogo">Catálogo</Link></li><li><Link to="/seguranca">Segurança</Link></li><li><Link to="/sobre">Sobre</Link></li><li><Link to="/suporte">Suporte</Link></li>
+              <li><Link to="/">Início</Link></li><li><Link to="/catalogo">Catálogo</Link></li><li><Link to="/carrinho">Carrinho</Link></li><li><Link to="/seguranca">Segurança</Link></li><li><Link to="/sobre">Sobre</Link></li><li><Link to="/suporte">Suporte</Link></li>
             </ul>
           </nav>
         </div>
@@ -160,7 +200,7 @@ function Footer() {
   );
 }
 
-function Home({ artwork }) {
+function Home({ artwork, onAddToCart }) {
   return <><PageTitle title="Loja de Skins | Marketplace Gamer" /><main>
     <section id="inicio" className="hero">
       <p className="eyebrow">SEU INVENTÁRIO, SEU ESTILO</p>
@@ -170,14 +210,14 @@ function Home({ artwork }) {
       <figure className="hero-image"><img src="/img/hero.svg" alt="Ilustração da Loja de Skins em tons roxos e verde neon" /><figcaption>Conheça o universo Loja de Skins.</figcaption></figure>
     </section>
     <section id="catalogo"><h2>Skins em destaque</h2><p>Confira alguns trajes oficiais de Fortnite no catálogo.</p>
-      <ul className="product-grid">{products.map(product => <li key={product.id}><article><figure className="cosmetic-card-visual"><ProductArtwork product={product} artwork={artwork[product.id]} /><figcaption>{product.badge}</figcaption></figure><div className="card-content"><h3>{product.name}</h3><p>Jogo: {product.game}</p><p>Categoria: {product.category}</p><p className="price">{product.price}</p><Link className="button" to={`/produto/${product.id}`}>Ver item</Link></div></article></li>)}</ul>
+      <ul className="product-grid">{products.map(product => <li key={product.id}><article><figure className="cosmetic-card-visual"><ProductArtwork product={product} artwork={artwork[product.id]} /><figcaption>{product.badge}</figcaption></figure><div className="card-content"><h3>{product.name}</h3><p>Jogo: {product.game}</p><p>Categoria: {product.category}</p><p className="price">{product.price}</p><div className="card-actions"><Link className="button secondary" to={`/produto/${product.id}`}>Ver item</Link><button className="button" type="button" onClick={() => onAddToCart(product.id)}>Adicionar ao carrinho</button></div></div></article></li>)}</ul>
     </section>
     <section id="categorias"><h2>Explore por categoria</h2><p>Encontre o tipo de item que procura.</p><ul><li><Link to="/catalogo">Trajes de personagens</Link></li><li><Link to="/catalogo">Raridades</Link></li><li><Link to="/catalogo">Conjuntos do Fortnite</Link></li></ul></section>
-    <section id="seguranca"><h2>Compre com mais confiança</h2><p>A proposta é reunir itens em um só lugar, com informações claras para ajudar na escolha.</p><ul><li><strong>Transparência:</strong> detalhes e preços visíveis.</li><li><strong>Visualização:</strong> imagens e prévias dos itens.</li><li><strong>Acessibilidade:</strong> conteúdo organizado e textos alternativos.</li></ul><p className="note">Este é um protótipo acadêmico. Não há compras reais disponíveis.</p></section>
+    <section id="seguranca"><h2>Compre com mais confiança</h2><p>A proposta é reunir itens em um só lugar, com informações claras para ajudar na escolha.</p><ul><li><strong>Transparência:</strong> detalhes e preços visíveis.</li><li><strong>Visualização:</strong> imagens e prévias dos itens.</li><li><strong>Acessibilidade:</strong> conteúdo organizado e textos alternativos.</li></ul><p className="note">O carrinho permite simular uma compra. Nenhum pagamento ou entrega real é realizado.</p></section>
   </main></>;
 }
 
-function Catalog({ artwork }) {
+function Catalog({ artwork, onAddToCart }) {
   const [query,setQuery] = useState("");
   const [category,setCategory] = useState("todas");
   const [sort,setSort] = useState("padrao");
@@ -238,19 +278,52 @@ function Catalog({ artwork }) {
     </section>
     <section className="product-grid" aria-label="Lista de skins">{filtered.map(product => {
       const favorite = favorites.includes(product.name);
-      return <article className="skin-card" key={product.id}><figure className="cosmetic-card-visual"><ProductArtwork product={product} artwork={artwork[product.id]} /><figcaption>{product.badge}</figcaption></figure><h3>{product.name}</h3><p>Jogo: {product.game}</p><p>Categoria: {product.category}</p><p className="price">{product.price}</p><div className="button-row"><Link className="button" to={`/produto/${product.id}`}>Ver detalhes</Link><button className="favorite-button" type="button" aria-pressed={favorite} aria-label={`${favorite ? "Remover" : "Adicionar"} ${product.name} ${favorite ? "dos" : "dos"} favoritos`} onClick={() => toggleFavorite(product.name)}>{favorite ? "♥ Favoritado" : "♡ Favoritar"}</button></div></article>;
+      return <article className="skin-card" key={product.id}><figure className="cosmetic-card-visual"><ProductArtwork product={product} artwork={artwork[product.id]} /><figcaption>{product.badge}</figcaption></figure><h3>{product.name}</h3><p>Jogo: {product.game}</p><p>Categoria: {product.category}</p><p className="price">{product.price}</p><div className="button-row"><Link className="button secondary" to={`/produto/${product.id}`}>Ver detalhes</Link><button className="favorite-button" type="button" aria-pressed={favorite} aria-label={`${favorite ? "Remover" : "Adicionar"} ${product.name} ${favorite ? "dos" : "dos"} favoritos`} onClick={() => toggleFavorite(product.name)}>{favorite ? "♥ Favoritado" : "♡ Favoritar"}</button></div><button className="button add-to-cart-button" type="button" onClick={() => onAddToCart(product.id)}>Adicionar ao carrinho</button></article>;
     })}</section>
     {filtered.length === 0 && <p className="empty-message">Nenhuma skin encontrada. Tente mudar a pesquisa ou o filtro.</p>}
-    <p className="note">Os preços em reais são fictícios e servem apenas para demonstração. O catálogo não oferece nem vende itens oficiais de Fortnite.</p>
+    <p className="note">Os preços em reais e o carrinho são apenas demonstrativos. O catálogo não vende itens oficiais de Fortnite e não processa pagamentos.</p>
   </main></>;
 }
 
-function Product({ artwork }) {
+function Product({ artwork, onAddToCart }) {
   const { id } = useParams();
   const product = products.find(item => item.id === id) || products[0];
   return <><PageTitle title={`${product.name} | Loja de Skins`} /><main>
     <section className="page-intro"><p className="eyebrow">DETALHES DO ITEM</p><h1>{product.name}</h1><p>Confira as informações deste cosmético oficial de Fortnite.</p></section>
-    <section className="two-column product-detail-layout"><figure className="product-detail-visual"><ProductArtwork product={product} artwork={artwork[product.id]} detail /><figcaption>Render completo do traje {product.name}, quando disponibilizado pela API de cosméticos.</figcaption></figure><div className="panel"><p className="eyebrow">{product.rarity}</p><h2>{product.name}</h2><p className="price">{product.price}</p><p>{product.description}</p><ul className="feature-list"><li><strong>Jogo:</strong> {product.game}</li><li><strong>Categoria:</strong> {product.category}</li><li><strong>Estilo:</strong> {product.style}</li><li><strong>Disponibilidade:</strong> {product.availability}</li></ul><div className="button-row"><Link className="button" to="/catalogo">Voltar ao catálogo</Link><Link className="button secondary" to="/seguranca">Segurança</Link></div><p className="note">Este protótipo não realiza compras reais.</p></div></section>
+    <section className="two-column product-detail-layout"><figure className="product-detail-visual"><ProductArtwork product={product} artwork={artwork[product.id]} detail /><figcaption>Render completo do traje {product.name}, quando disponibilizado pela API de cosméticos.</figcaption></figure><div className="panel"><p className="eyebrow">{product.rarity}</p><h2>{product.name}</h2><p className="price">{product.price}</p><p>{product.description}</p><ul className="feature-list"><li><strong>Jogo:</strong> {product.game}</li><li><strong>Categoria:</strong> {product.category}</li><li><strong>Estilo:</strong> {product.style}</li><li><strong>Disponibilidade:</strong> {product.availability}</li></ul><button className="button product-add-button" type="button" onClick={() => onAddToCart(product.id)}>Adicionar ao carrinho</button><div className="button-row"><Link className="button secondary" to="/catalogo">Voltar ao catálogo</Link><Link className="button secondary" to="/seguranca">Segurança</Link></div><p className="note">Finalização demonstrativa: nenhum pagamento, pedido real ou entrega será realizado.</p></div></section>
+  </main></>;
+}
+
+function Cart({ cart, artwork, onRemove, onQuantityChange, onCheckout }) {
+  const [confirmation, setConfirmation] = useState(false);
+  const items = cart.map(item => ({
+    ...item,
+    product: products.find(product => product.id === item.productId)
+  })).filter(item => item.product);
+  const itemCount = items.reduce((total, item) => total + item.quantity, 0);
+  const totalCents = items.reduce((total, item) => total + Math.round(item.product.priceValue * 100) * item.quantity, 0);
+
+  function finishDemoCheckout() {
+    onCheckout();
+    setConfirmation(true);
+  }
+
+  return <><PageTitle title="Carrinho | Loja de Skins" /><main>
+    <section className="page-intro"><p className="eyebrow">SEU PEDIDO</p><h1>Carrinho</h1><p>Revise os itens e ajuste as quantidades antes de finalizar a simulação.</p></section>
+    {confirmation && <p className="cart-confirmation" role="status">Simulação concluída. Nenhum pagamento foi processado.</p>}
+    {items.length === 0
+      ? <section className="panel cart-empty-state"><h2>Seu carrinho está vazio</h2><p>Adicione uma skin do catálogo para começar.</p><Link className="button" to="/catalogo">Explorar catálogo</Link></section>
+      : <section className="cart-layout" aria-label="Itens no carrinho">
+          <ul className="cart-list">{items.map(({ product, quantity }) => {
+            const lineTotalCents = Math.round(product.priceValue * 100) * quantity;
+            return <li className="cart-item" key={product.id}>
+              <figure className="cart-item-visual"><ProductArtwork product={product} artwork={artwork[product.id]} /><figcaption>{product.badge}</figcaption></figure>
+              <div className="cart-item-details"><h2>{product.name}</h2><p>{product.price} <span>por unidade</span></p><div className="cart-quantity" aria-label={`Quantidade de ${product.name}`}><button type="button" aria-label={`Diminuir quantidade de ${product.name}`} disabled={quantity <= 1} onClick={() => onQuantityChange(product.id, quantity - 1)}>−</button><output>{quantity}</output><button type="button" aria-label={`Aumentar quantidade de ${product.name}`} disabled={quantity >= 99} onClick={() => onQuantityChange(product.id, quantity + 1)}>+</button></div></div>
+              <div className="cart-item-total"><strong>{formatCurrency(lineTotalCents)}</strong><button className="cart-remove-button" type="button" onClick={() => onRemove(product.id)}>Remover</button></div>
+            </li>;
+          })}</ul>
+          <aside className="panel cart-summary"><h2>Resumo</h2><p><span>Itens</span><strong>{itemCount}</strong></p><p className="cart-total"><span>Total demonstrativo</span><strong>{formatCurrency(totalCents)}</strong></p><p className="note">Valores fictícios. Esta finalização não cobra, não cria um pedido real e não entrega itens.</p><button className="button" type="button" onClick={finishDemoCheckout}>Finalizar compra simulada</button></aside>
+        </section>}
   </main></>;
 }
 
@@ -266,6 +339,7 @@ function Support() {
   const faqs = [
     ["Como acessar o catálogo de skins?", ["Abra a página Início.","Clique em Ver catálogo ou em Explorar skins.","Confira os trajes de Fortnite disponíveis no catálogo."]],
     ["Como visualizar os detalhes de uma skin?", ["Abra a página Catálogo.","Escolha um dos produtos apresentados.","Clique em Ver detalhes.","Confira as informações disponíveis sobre o cosmético."]],
+    ["Como simular uma compra?", ["Clique em Adicionar ao carrinho em um produto.","Abra Carrinho no menu para revisar itens e quantidades.","Clique em Finalizar compra simulada. Nenhum pagamento ou entrega real acontece."]],
     ["Como voltar do produto para o catálogo?", ["Na página do produto, localize os botões abaixo das informações.","Clique em Voltar ao catálogo.","Você retornará à lista de skins."]],
     ["Como cadastrar uma conta demonstrativa?", ["Clique em Cadastrar no menu.","Informe seu nome e e-mail.","O perfil ficará salvo somente neste navegador."]],
     ["Onde encontro as informações de segurança?", ["Abra o menu de navegação.","Clique em Segurança ou, na página inicial, em Como funciona.","Leia as informações sobre transparência, acessibilidade e funcionamento do protótipo."]],
@@ -284,7 +358,7 @@ function Support() {
       <section className="support-section" aria-labelledby="support-title">
         <div className="support-heading">
           <div><p className="eyebrow">PASSO A PASSO</p><h2 id="support-title">Dúvidas frequentes</h2></div>
-          <span className="support-count">7 orientações</span>
+          <span className="support-count">8 orientações</span>
         </div>
         <div className="support-list">
           {faqs.map(([question, steps], index) => (
@@ -299,7 +373,7 @@ function Support() {
         <div className="support-notice-icon" aria-hidden="true">i</div>
         <div>
           <h2>Sobre este protótipo</h2>
-          <p>A Loja de Skins é um projeto acadêmico demonstrativo. Os preços em reais são fictícios; não há compras nem pagamentos reais. As contas de demonstração não autenticam clientes.</p>
+          <p>A Loja de Skins é um projeto acadêmico demonstrativo. Preços e carrinho são fictícios; não há compras nem pagamentos reais. As contas de demonstração não autenticam clientes.</p>
         </div>
       </section>
     </main>
@@ -371,6 +445,31 @@ function CustomerRegistration({ onRegister }) {
 export default function App() {
   const artwork = useCosmeticArtwork();
   const [customer, setCustomer] = useState(() => getDemoCustomer());
+  const [cart, setCart] = useState(readDemoCart);
+  const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    } catch (error) {
+      console.error("Não foi possível salvar o carrinho neste navegador.", error);
+    }
+  }, [cart]);
+
+  const addToCart = productId => {
+    setCart(items => {
+      const currentItem = items.find(item => item.productId === productId);
+      if (!currentItem) return [...items, { productId, quantity: 1 }];
+      return items.map(item => item.productId === productId
+        ? { ...item, quantity: Math.min(99, item.quantity + 1) }
+        : item);
+    });
+  };
+  const removeFromCart = productId => setCart(items => items.filter(item => item.productId !== productId));
+  const changeCartQuantity = (productId, quantity) => {
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) return;
+    setCart(items => items.map(item => item.productId === productId ? { ...item, quantity } : item));
+  };
   const handleEnter = email => setCustomer(enterDemoCustomer(email));
   const handleRegister = (name, email) => {
     const newCustomer = registerDemoCustomer(name, email);
@@ -381,5 +480,5 @@ export default function App() {
     leaveDemoCustomer();
     setCustomer(null);
   };
-  return <><Header customer={customer} /><Routes><Route path="/" element={<Home artwork={artwork} />} /><Route path="/catalogo" element={<Catalog artwork={artwork} />} /><Route path="/produto/:id" element={<Product artwork={artwork} />} /><Route path="/entrar" element={<CustomerAccount customer={customer} onEnter={handleEnter} onLeave={handleLeave} />} /><Route path="/cadastrar" element={<CustomerRegistration onRegister={handleRegister} />} /><Route path="/sobre" element={<About />} /><Route path="/seguranca" element={<Security />} /><Route path="/suporte" element={<Support />} /><Route path="*" element={<Home artwork={artwork} />} /></Routes><Footer /></>;
+  return <><Header customer={customer} cartCount={cartCount} /><Routes><Route path="/" element={<Home artwork={artwork} onAddToCart={addToCart} />} /><Route path="/catalogo" element={<Catalog artwork={artwork} onAddToCart={addToCart} />} /><Route path="/produto/:id" element={<Product artwork={artwork} onAddToCart={addToCart} />} /><Route path="/carrinho" element={<Cart cart={cart} artwork={artwork} onRemove={removeFromCart} onQuantityChange={changeCartQuantity} onCheckout={() => setCart([])} />} /><Route path="/entrar" element={<CustomerAccount customer={customer} onEnter={handleEnter} onLeave={handleLeave} />} /><Route path="/cadastrar" element={<CustomerRegistration onRegister={handleRegister} />} /><Route path="/sobre" element={<About />} /><Route path="/seguranca" element={<Security />} /><Route path="/suporte" element={<Support />} /><Route path="*" element={<Home artwork={artwork} onAddToCart={addToCart} />} /></Routes><Footer /></>;
 }
